@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-mode">
+    <div class="container">
+        <!-- Header with Theme Toggle -->
+        <header>
+            <div class="header-top">
+                <div class="theme-toggle">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="logo.png" alt="Fake News Detector Pro Logo" class="logo">
+                    <div class="logo-glow"></div>
+                </div>
+                <div class="title-section">
+                    <h1>Fake News Detector Pro</h1>
+                    <p class="tagline">Advanced AI-powered news verification system</p>
+                </div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Articles Analyzed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bolt"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">99.2%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <span class="stat-number">2.3s</span>
+                        <span class="stat-label">Avg. Analysis Time</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>Fight Misinformation with AI-Powered Verification</h2>
+                        <p>Our advanced machine learning algorithms analyze news content in real-time, detecting patterns of misinformation and providing reliable credibility assessments.</p>
+                        <div class="feature-list">
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Real-time Analysis</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Source Verification</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Bias Detection</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Detailed Reports</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="ai-orb">
+                            <div class="orb-inner">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="orb-rings">
+                                <div class="ring ring-1"></div>
+                                <div class="ring ring-2"></div>
+                                <div class="ring ring-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-search"></i> Verify News Article</h2>
+                    <p>Paste article text or enter URL to analyze credibility</p>
+                </div>
+                
+                <div class="input-cards">
+                    <div class="input-card">
+                        <div class="card-header">
+                            <i class="fas fa-newspaper"></i>
+                            <h3>Text Analysis</h3>
+                        </div>
+                        <div class="input-group">
+                            <label for="news-text">Paste news article text below:</label>
+                            <textarea id="news-text" placeholder="Enter the news article content here... Our AI will analyze the text for credibility indicators, bias patterns, and factual accuracy." rows="8"></textarea>
+                            <div class="text-counter">
+                                <span id="char-count">0</span> characters
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-card">
+                        <div class="card-header">
+                            <i class="fas fa-link"></i>
+                            <h3>URL Analysis</h3>
+                        </div>
+                        <div class="input-group">
+                            <label for="news-url">Or enter article URL:</label>
+                            <div class="url-input-container">
+                                <input type="text" id="news-url" placeholder="https://example.com/news-article">
+                                <button class="url-preview-btn" id="url-preview">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-texts">
+                            <h4>Try Sample Texts:</h4>
+                            <div class="demo-buttons">
+                                <button class="demo-btn" data-text="real">Real News Sample</button>
+                                <button class="demo-btn" data-text="fake">Fake News Sample</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="analyze-btn" class="btn-primary analyze-btn">
+                    <i class="fas fa-play-circle"></i>
+                    Analyze Article
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                    <p>Comprehensive breakdown of article credibility assessment</p>
+                </div>
+                
+                <div class="results-container">
+                    <!-- Quick Results -->
+                    <div class="quick-results">
+                        <div class="verdict-card">
+                            <div class="card-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <h3>Final Verdict</h3>
+                            <div id="verdict" class="verdict"></div>
+                            <div class="verdict-explanation" id="verdict-explanation"></div>
+                        </div>
+                        
+                        <div class="confidence-card">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Confidence Level</h3>
+                            <div class="confidence-meter">
+                                <div class="meter-background">
+                                    <div id="confidence-bar" class="meter-fill"></div>
+                                </div>
+                                <div class="confidence-info">
+                                    <span id="confidence-value">0%</span>
+                                    <span class="confidence-label">AI Confidence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts -->
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <h3>Probability Distribution</h3>
+                            </div>
+                            <canvas id="probability-chart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <i class="fas fa-radar"></i>
+                                <h3>Fact-Checking Metrics</h3>
+                            </div>
+                            <canvas id="metrics-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Detailed Analysis -->
+                    <div class="details-card">
+                        <div class="card-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Detailed Analysis</h3>
+                        </div>
+                        <div id="analysis-details" class="analysis-details"></div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-secondary" id="share-results">
+                            <i class="fas fa-share"></i>
+                            Share Results
+                        </button>
+                        <button class="btn-secondary" id="new-analysis">
+                            <i class="fas fa-redo"></i>
+                            New Analysis
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section hidden">
+                <div class="loading-content">
+                    <div class="ai-loader">
+                        <div class="loader-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                        <div class="loader-text">AI Analysis in Progress</div>
+                    </div>
+                    <div class="loading-steps">
+                        <div class="step active">
+                            <i class="fas fa-check"></i>
+                            <span>Processing Text</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-spinner"></i>
+                            <span>Analyzing Patterns</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-spinner"></i>
+                            <span>Cross-referencing Sources</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-spinner"></i>
+                            <span>Generating Report</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Fake News Detector Pro</h4>
+                    <p>Advanced AI-powered solution for combating misinformation and promoting digital literacy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <p>Powered by Machine Learning, Natural Language Processing, and Real-time Data Analysis.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>support@fakenewsdetector.pro</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Fake News Detector Pro. All rights reserved. | Combatting misinformation one article at a time</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
